@@ -61,65 +61,44 @@ export const createFulfillmentWebhook = async (req,res) => {
           payload:req.body,
           webhookId: webhookIdDoc?._id || null,
         })
+        const id = response?.payload?.admin_graphql_api_id
+        
         const query =`
-          mutation fulfillmentEventCreate($fulfillmentEvent: FulfillmentEventInput!) {
-            fulfillmentEventCreate(fulfillmentEvent: $fulfillmentEvent) {
-              userErrors {
-                field
-                message
-              }
-              fulfillmentEvent {
+          mutation FulfillmentTrackingInfoUpdate($fulfillmentId: ID!, $trackingInfoInput: FulfillmentTrackingInput!, $notifyCustomer: Boolean) {
+            fulfillmentTrackingInfoUpdate(fulfillmentId: $fulfillmentId, trackingInfoInput: $trackingInfoInput, notifyCustomer: $notifyCustomer) {
+              fulfillment {
                 id
                 status
+                trackingInfo {
+                  company
+                  number
+                  url
+                }
+              }
+              userErrors {
+                field
                 message
               }
             }
           }
         `
-        console.log("mongo response",response)
-        const id = response?.payload?.admin_graphql_api_id
         if(!id){
           return res.json({success:false,message:"Fulfillent id not found"})
         }
         console.log("id is ",id)
-        const variables = {
-          fulfillmentEvent: {
+        const str = "AB" + JSON.stringify(Math.ceil(Math.random()*1000000)) + "CD"
+        const variables =   {
             fulfillmentId: id,
-            status: "OUT_FOR_DELIVERY"
-          }
-        }
-        const result = await apiConnector('POST',{query,variables})
-       const query2 =  `mutation FulfillmentTrackingInfoUpdate($fulfillmentId: ID!, $trackingInfoInput: FulfillmentTrackingInput!, $notifyCustomer: Boolean) {
-          fulfillmentTrackingInfoUpdate(fulfillmentId: $fulfillmentId, trackingInfoInput: $trackingInfoInput, notifyCustomer: $notifyCustomer) {
-            fulfillment {
-              id
-              status
-              trackingInfo {
-                company
-                number
-                url
-              }
-            }
-            userErrors {
-              field
-              message
-            }
-          }
-        }`
-        let rand = Math.random()
-        rand =(Math.ceil(rand*10000000))
-        const variables2 = {
-            fulfillmentId: id,
-            notifyCustomer: false,
+            notifyCustomer: true,
             trackingInfoInput: {
-                company: "Other",
-                number: `TEST-${rand}`
+              company: "UPS",
+              number :str,
+              url: `https://www.ups.com/WebTracking/track?trackNums=${str}`
             }
-        }
-        
-        const result2 =await apiConnector('POST',{query:query2,variables:variables2})
-        // console.log(result)
-        console.log(JSON.stringify(result2))
+          }
+        // await new Promise((resolve) => setTimeout(resolve, 4000));
+        const result = await apiConnector('POST',{query,variables})
+        console.log(JSON.stringify(result))
     } catch (error) {
         console.error(" Error creating fulfillment wh:", error);
     }

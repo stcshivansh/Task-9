@@ -1,3 +1,2 @@
 console.clear()
-let rand = 59999
-console.log(typeof String(rand))
+console.log("AB" + JSON.stringify(Math.ceil(Math.random()*1000000)) + "CD")
