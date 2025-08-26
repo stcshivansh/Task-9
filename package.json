@@ -11,7 +11,9 @@
     "generate": "shopify app generate",
     "deploy": "shopify app deploy"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@shopify/app-bridge-react": "^4.2.1"
+  },
   "author": "Kambo",
   "private": true,
   "workspaces": [

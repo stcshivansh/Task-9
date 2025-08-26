@@ -4,6 +4,7 @@ import { readFileSync } from "fs";
 import express from "express";
 import serveStatic from "serve-static";
 import webhookRoutes from './routes/webhooks.routes.js'
+import productRoutes from './routes/product.routes.js'
 import shopify from "./shopify.js";
 import productCreator from "./product-creator.js";
 import PrivacyWebhookHandlers from "./privacy.js";
@@ -43,12 +44,10 @@ app.post(
 app.use(express.json());
 
 mongooseConnect()
-registerWebhooks()
+// registerWebhooks()
 
-app.use('/api/webhooks',webhookRoutes)
-
-
-
+// app.use('/api/webhooks',webhookRoutes)
+app.use('/api/products',productRoutes)
 
 
 

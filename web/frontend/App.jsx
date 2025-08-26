@@ -20,6 +20,9 @@ export default function App() {
           <NavMenu>
             <a href="/" rel="home" />
             <a href="/pagename">{t("NavigationMenu.pageName")}</a>
+            <a href="/components/Home">{t("about")}</a>
+            <a href="/components/HomeQr">{t("Home task qr")}</a>
+            <a href="/components/ShowQr">{t("Show Qr")}</a>
           </NavMenu>
           <Routes pages={pages} />
         </QueryProvider>

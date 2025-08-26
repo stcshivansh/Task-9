@@ -14,13 +14,13 @@ import { useTranslation, Trans } from "react-i18next";
 import { trophyImage } from "../assets";
 import Home from "./components/Home";
 import { ProductsCard } from "../components";
-
+import HomeQr from "./components/HomeQr";
 export default function HomePage() {
   const { t } = useTranslation();
   return (
     <Page narrowWidth>
       <TitleBar title={t("HomePage.title")} />
-      <Home/>
+      <HomeQr/>
       {/* <Layout>
         <Layout.Section>
           <Card sectioned>
